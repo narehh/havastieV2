@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Havastie — Your News Accuracy Compass</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:        #162040;
+      --navy-mid:    #1e2f58;
+      --green:       #4e9b6e;
+      --green-hover: #3d8a5d;
+      --green-pale:  #eaf5f0;
+      --green-bright:#6dbf8f;
+      --muted:       #5a6480;
+      --border:      #dce1ec;
+      --bg:          #f7f8fc;
+      --white:       #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo { display: flex; flex-direction: column; line-height: 1.15; text-decoration: none; }
+    .logo-name { font-size: 26px; font-weight: 700; color: var(--navy); letter-spacing: -0.5px; }
+    .logo-name .v { color: var(--green); }
+    .logo-tag  { font-size: 11px; font-weight: 500; color: var(--muted); }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted); transition: color .18s; }
+    .nav-links a:hover { color: var(--navy); }
+
+    .nav-cta {
+      background: var(--navy);
+      color: var(--white);
+      padding: 9px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .18s;
+    }
+    .nav-cta:hover { background: var(--navy-mid); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 110px 6% 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(78,155,110,.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(78,155,110,.22);
+      color: #8cdbb0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(78,155,110,.38);
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 56px);
+      font-weight: 700;
+      line-height: 1.2;
+      max-width: 800px;
+      margin: 0 auto 22px;
+      letter-spacing: -.5px;
+    }
+    .hero h1 .accent { color: var(--green-bright); }
+
+    .hero p {
+      font-size: 18px;
+      color: rgba(255,255,255,.68);
+      max-width: 580px;
+      margin: 0 auto 42px;
+      line-height: 1.8;
+    }
+
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-green {
+      background: var(--green);
+      color: var(--white);
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: background .18s, transform .15s;
+    }
+    .btn-green:hover { background: var(--green-hover); transform: translateY(-1px); }
+
+    .btn-ghost {
+      border: 1.5px solid rgba(255,255,255,.3);
+      color: var(--white);
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 15px;
+      text-decoration: none;
+      transition: border-color .18s, background .18s;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.65); background: rgba(255,255,255,.07); }
+
+    /* ── STATS ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat { text-align: center; padding: 30px 20px; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-size: 30px; font-weight: 700; color: var(--navy); line-height: 1; }
+    .stat-num sup { color: var(--green); font-size: 18px; }
+    .stat-lbl  { font-size: 13px; color: var(--muted); margin-top: 5px; }
+
+    /* ── SHARED SECTION ── */
+    section { padding: 88px 6%; }
+
+    .chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+
+    h2.s-title {
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    p.s-body {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 640px;
+    }
+
+    /* ── MISSION ── */
+    .mission { background: var(--white); }
+
+    .mission-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+      margin-top: 54px;
+    }
+    .mission-wrap p.s-body { max-width: 100%; }
+
+    .mission-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .mc {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 18px;
+    }
+    .mc-ico {
+      width: 38px; height: 38px;
+      background: var(--green-pale);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .mc-ico svg { width: 18px; height: 18px; }
+    .mc h4 { font-size: 13.5px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+    .mc p  { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+    /* ── VISION ── */
+    .vision { background: var(--navy); }
+
+    .vision .chip     { color: #8cdbb0; }
+    .vision h2.s-title{ color: var(--white); }
+    .vision p.s-body  { color: rgba(255,255,255,.62); max-width: 100%; }
+
+    .vision-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+      margin-top: 54px;
+    }
+
+    .v-points { display: flex; flex-direction: column; gap: 22px; }
+
+    .vp { display: flex; gap: 14px; align-items: flex-start; }
+
+    .vp-dot {
+      width: 34px; height: 34px; min-width: 34px;
+      background: rgba(78,155,110,.2);
+      border: 1px solid rgba(78,155,110,.45);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+    }
+    .vp-dot svg { width: 15px; height: 15px; }
+    .vp-body h4 { font-size: 14.5px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+    .vp-body p  { font-size: 13.5px; color: rgba(255,255,255,.55); line-height: 1.55; }
+
+    /* ── FOR WHOM ── */
+    .for-whom { background: var(--bg); }
+    .for-whom .inner { text-align: center; }
+    .for-whom .inner p.s-body { margin: 0 auto; }
+
+    .whom-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 54px;
+    }
+
+    .wc {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 22px;
+      transition: border-color .2s, transform .2s;
+    }
+    .wc:hover { border-color: var(--green); transform: translateY(-2px); }
+
+    .wc-ico {
+      width: 46px; height: 46px;
+      background: var(--green-pale);
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .wc-ico svg { width: 20px; height: 20px; }
+    .wc h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 8px; }
+    .wc p  { font-size: 13.5px; color: var(--muted); line-height: 1.62; }
+
+    /* ── TEAM ── */
+    .team { background: var(--white); }
+    .team .inner { text-align: center; margin-bottom: 54px; }
+    .team .inner p.s-body { margin: 0 auto; }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 44px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .tc { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+    .avatar {
+      width: 148px; height: 148px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--border);
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #d0dff2 0%, #bcd9e4 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px; font-weight: 700; color: var(--navy);
+    }
+
+    img.avatar { display: block; }
+
+    .tc-name { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .tc-role { font-size: 13px; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--bg); }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: start;
+      margin-top: 54px;
+    }
+
+    .contact-left p.s-body { max-width: 100%; margin-bottom: 14px; }
+
+    .contact-tagline {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 16px;
+    }
+
+    .contact-text {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .contact-text strong { color: var(--navy); }
+
+    .needs-title {
+      font-size: 15px;
+      color: var(--navy);
+      font-weight: 600;
+      margin: 22px 0 10px;
+    }
+
+    .needs-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .needs-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .needs-list li::before {
+      content: '▶';
+      color: var(--green);
+      font-size: 11px;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .cta-line {
+      font-size: 15px;
+      color: var(--green);
+      font-style: italic;
+      margin: 22px 0 0;
+      line-height: 1.7;
+    }
+
+    .contact-right {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 28px;
+    }
+
+    .contact-right h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 22px;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+
+    .ci {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .ci-ico {
+      width: 38px; height: 38px; min-width: 38px;
+      background: var(--green-pale);
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ci-ico svg { width: 18px; height: 18px; }
+
+    .ci a { color: var(--green); text-decoration: none; }
+    .ci a:hover { text-decoration: underline; }
+
+    .contact-closing {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 38px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .f-logo .logo-name { font-size: 22px; color: var(--white); }
+    .f-logo .logo-tag  { color: rgba(255,255,255,.38); }
+
+    footer p { font-size: 13px; color: rgba(255,255,255,.42); }
+
+    .f-links { display: flex; gap: 20px; }
+    .f-links a { font-size: 13px; color: rgba(255,255,255,.42); text-decoration: none; transition: color .18s; }
+    .f-links a:hover { color: var(--white); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: none; }
+      .stat:nth-child(3) { border-top: 1px solid var(--border); border-right: 1px solid var(--border); }
+      .stat:last-child   { border-top: 1px solid var(--border); }
+      .mission-wrap, .vision-wrap, .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+      .mission-cards { grid-template-columns: 1fr 1fr; }
+      .whom-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-name">ha<span class="v">v</span>astie</span>
+    <span class="logo-tag">Your news accuracy compass</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#mission">Our Mission</a></li>
+    <li><a href="#vision">Our Vision</a></li>
+    <li><a href="#whom">For Whom</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">News · Accuracy · Armenia</div>
+  <h1>Your <span class="accent">news accuracy</span> compass</h1>
+  <p>Havastie empowers Armenian online news readers to identify the accuracy and credibility of information with minimum effort.</p>
+  <div class="hero-btns">
+    <a href="#mission" class="btn-green">Learn More</a>
+    <a href="#team"    class="btn-ghost">Meet the Team</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">500<sup>+</sup></div>
+    <div class="stat-lbl">Articles checked</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3<sup>+</sup></div>
+    <div class="stat-lbl">Years of experience</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">98<sup>%</sup></div>
+    <div class="stat-lbl">Accuracy rate</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">10<sup>K+</sup></div>
+    <div class="stat-lbl">Readers reached</div>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="mission-wrap">
+
+    <div>
+      <span class="chip">Our Mission</span>
+      <h2 class="s-title">Empowering readers to find the truth</h2>
+      <p class="s-body">
+        Havastie empowers Armenian online news readers to identify the accuracy and credibility of information online with minimum efforts.
+      </p>
+    </div>
+
+    <div class="mission-cards">
+      <div class="mc">
+        <div class="mc-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4e9b6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </div>
+        <h4>Fact-checking</h4>
+        <p>We verify news articles for accuracy and credibility in real time.</p>
+      </div>
+      <div class="mc">
+        <div class="mc-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4e9b6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <h4>Credibility</h4>
+        <p>We build trustworthy standards for Armenian news sources.</p>
+      </div>
+      <div class="mc">
+        <div class="mc-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4e9b6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h4>Public access</h4>
+        <p>Free, open tools for everyone to verify information themselves.</p>
+      </div>
+      <div class="mc">
+        <div class="mc-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#4e9b6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+        </div>
+        <h4>Technology</h4>
+        <p>We use data-driven methods and smart tools to detect misinformation.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision" id="vision">
+  <div class="vision-wrap">
+
+    <div>
+      <span class="chip">Our Vision</span>
+      <h2 class="s-title">The best practice in news accuracy rating</h2>
+      <p class="s-body">
+        Our vision is to become the best practice of a publicly accessible news accuracy rating solution. We build technology to use data for a good cause.
+      </p>
+    </div>
+
+    <div class="v-points">
+      <div class="vp">
+        <div class="vp-dot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8cdbb0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <div class="vp-body">
+          <h4>Publicly accessible rating solution</h4>
+          <p>Anyone can check the accuracy score of news without needing technical expertise.</p>
+        </div>
+      </div>
+      <div class="vp">
+        <div class="vp-dot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8cdbb0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <div class="vp-body">
+          <h4>Technology for good</h4>
+          <p>Data and AI used purposefully to strengthen Armenia's information ecosystem.</p>
+        </div>
+      </div>
+      <div class="vp">
+        <div class="vp-dot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#8cdbb0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <div class="vp-body">
+          <h4>Native language fact-checking</h4>
+          <p>Bridging the gap in Armenian-language media verification tools.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="for-whom" id="whom">
+  <div class="inner">
+    <span class="chip">For Whom</span>
+    <h2 class="s-title">Our solution targets people who</h2>
+    <p class="s-body">We built Havastie for anyone who reads the news and wants to know the truth.</p>
+  </div>
+  <div class="whom-grid">
+    <div class="wc">
+      <div class="wc-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4e9b6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+        </svg>
+      </div>
+      <h3>Online & social media readers</h3>
+      <p>Consume news online and through social media and want to know what's real.</p>
+    </div>
+    <div class="wc">
+      <div class="wc-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4e9b6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="2" y1="12" x2="22" y2="12"/>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </div>
+      <h3>Seeking accurate information</h3>
+      <p>Lack knowledge to differentiate between fake news and accurate information.</p>
+    </div>
+    <div class="wc">
+      <div class="wc-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#4e9b6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/>
+          <path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/>
+        </svg>
+      </div>
+      <h3>Native language users</h3>
+      <p>Lack publicly accessible fact-checking solutions in their native language.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="inner">
+    <span class="chip">Who We Are</span>
+    <h2 class="s-title">Meet the team</h2>
+    <p class="s-body">A small, dedicated team of journalists, technologists, and researchers committed to the truth.</p>
+  </div>
+  <div class="team-grid">
+
+    <div class="tc">
+      <div class="avatar">AK</div>
+      <div class="tc-name">Anna Khachatryan</div>
+      <div class="tc-role">Founder and CEO</div>
+    </div>
+
+    <div class="tc">
+      <div class="avatar">NT</div>
+      <div class="tc-name">Nareh Tarasyan</div>
+      <div class="tc-role">Co-Founder and CDO</div>
+    </div>
+
+    <div class="tc">
+      <div class="avatar">CP</div>
+      <div class="tc-name">Christine Petrosyan</div>
+      <div class="tc-role">Co-Founder and CTO</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div style="text-align:center">
+    <span class="chip">Contact Us</span>
+    <h2 class="s-title" style="margin:0 auto 0">Get in touch</h2>
+  </div>
+
+  <div class="contact-wrap">
+
+    <div class="contact-left">
+      <p class="contact-tagline">We build technology to use data for a good cause!</p>
+      <p class="contact-text">At Havastie, we believe that change starts with clear communication and strong partnerships.</p>
+      <p class="contact-text">We are actively seeking collaborators, contributors, and curious minds who want to turn data into meaningful tools for public understanding and trust.</p>
+      <p class="contact-text">Havastie is growing, and we're looking for partners who believe in the value of facts.</p>
+
+      <p class="needs-title">We need support to keep building Havastie:</p>
+      <ul class="needs-list">
+        <li>Funding to scale our work;</li>
+        <li>Collaboration with fact-checkers and research teams;</li>
+        <li>Integration with Facebook and other social media;</li>
+        <li>Collaboration on our bias detection model.</li>
+      </ul>
+
+      <p class="cta-line">If you're interested in working together, or if you see ways our goals align with yours, we'd love to talk.</p>
+    </div>
+
+    <div class="contact-right">
+      <h3>Reach us directly</h3>
+
+      <div class="contact-info">
+        <div class="ci">
+          <div class="ci-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4e9b6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:2px">Email</div>
+            <a href="mailto:contact@havastie.com">contact@havastie.com</a>
+          </div>
+        </div>
+
+        <div class="ci">
+          <div class="ci-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4e9b6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:2px">Location</div>
+            <span style="color:var(--navy);font-size:15px">Yerevan, Armenia</span>
+          </div>
+        </div>
+
+        <div class="ci">
+          <div class="ci-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#4e9b6e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+              <rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:2px">LinkedIn</div>
+            <a href="https://linkedin.com/company/havastie" target="_blank" rel="noopener">Havastie</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="contact-closing">Let's move the truth needle together.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo logo">
+    <span class="logo-name">ha<span class="v" style="color:var(--green)">v</span>astie</span>
+    <span class="logo-tag">Your news accuracy compass</span>
+  </div>
+  <p>© 2024 Havastie. All rights reserved.</p>
+  <div class="f-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      var target = this.getAttribute('href');
+      if (target === '#') return;
+      var el = document.querySelector(target);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
